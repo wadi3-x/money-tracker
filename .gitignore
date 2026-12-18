@@ -1,0 +1,14 @@
+# Secrets locaux
+.env
+
+# Fichiers générés par l'éditeur / l'OS
+.DS_Store
+*.log
+
+# Sauvegardes locales éventuelles
+backups/
+*.dump
+*.sql.gz
+
+# Données MySQL si un volume local est utilisé un jour
+mysql-data/

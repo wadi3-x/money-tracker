@@ -1,0 +1,66 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Money Tracker: démarrer MySQL",
+      "type": "shell",
+      "command": "./scripts/money.sh up",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Money Tracker: exécuter queries.sql",
+      "type": "shell",
+      "command": "./scripts/money.sh queries",
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Money Tracker: démarrer MySQL",
+      "dependsOrder": "sequence",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Money Tracker: tester les clés étrangères",
+      "type": "shell",
+      "command": "./scripts/money.sh fk",
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Money Tracker: démarrer MySQL",
+      "dependsOrder": "sequence",
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Money Tracker: shell MySQL",
+      "type": "shell",
+      "command": "./scripts/money.sh shell",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Money Tracker: état du conteneur",
+      "type": "shell",
+      "command": "./scripts/money.sh status",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Money Tracker: sauvegarder la base",
+      "type": "shell",
+      "command": "./scripts/money.sh backup",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Money Tracker: arrêter MySQL",
+      "type": "shell",
+      "command": "./scripts/money.sh down",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: money-tracker-mysql-84
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-money_tracker}
+      MYSQL_USER: ${MYSQL_USER:-money_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3307}:3306"
+
+    volumes:
+      # Données persistantes : elles survivent à `docker compose down`.
+      - mysql_data:/var/lib/mysql
+      # Script exécuté automatiquement uniquement lors de l'initialisation
+      # d'un volume vide (premier démarrage).
+      - ./database/money.sql:/docker-entrypoint-initdb.d/01-money.sql:ro
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping --host=127.0.0.1 --user=root --password=$$MYSQL_ROOT_PASSWORD --silent",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  mysql_data:
+    name: money_tracker_mysql_data
