@@ -21,7 +21,7 @@ CREATE TABLE transactions (
 
 
 INSERT INTO categories (name, description) VALUES
-  ('Alimentation', 'Courses et restaurants'),
+  ('Alimentation', 'Courses et restaurants'), 
   ('Transport',    'Essence, bus, taxi'),
   ('Logement',     'Loyer et factures'),
   ('Santé',        'Médecin et pharmacie'),
@@ -65,41 +65,52 @@ INSERT INTO transactions (amount, description, type, transaction_date, category_
   (160.00,  'Facture eau',            'expense', '2026-12-15', 3);
 
 
-UPDATE transactions SET amount = 380.00 WHERE id = 3;
-
-
-DELETE FROM transactions WHERE id = 10;
-
-
-
 
 SELECT * FROM transactions;
-
-
 SELECT * FROM transactions WHERE type = 'income';
-
-
 SELECT * FROM transactions WHERE type = 'expense';
-
-
-
 SELECT * FROM transactions WHERE amount > 500;
-
-
-SELECT * FROM transactions
-WHERE transaction_date BETWEEN '2026-11-01' AND '2026-11-30';
-
-
---En tant que développeur Back-End, je vais rechercher les transactions appartenant à une catégorie précise.
-
+SELECT * FROM transactions WHERE transaction_date BETWEEN '2026-11-01' AND '2026-11-30';
 SELECT * FROM transactions WHERE category_id = 2;
-
---En tant que développeur Back-End, je vais rechercher les transactions dont la description contient un mot précis.
 SELECT * FROM transactions WHERE description LIKE '%Courses%';
+SELECT * FROM transactions ORDER BY transaction_date DESC;
+SELECT * FROM transactions ORDER BY amount DESC;
+SELECT * FROM transactions ORDER BY amount DESC LIMIT 5;
+SELECT * FROM transactions ORDER BY transaction_date DESC, id DESC LIMIT 10;
 
+SELECT SUM(amount) AS total_revenus
+FROM transactions
+WHERE type = 'income';
 
+SELECT SUM(amount) AS total_depenses
+FROM transactions
+WHERE type = 'expense';
 
+SELECT
+  (SELECT SUM(amount) FROM transactions WHERE type = 'income') -
+  (SELECT SUM(amount) FROM transactions WHERE type = 'expense') AS solde;
 
-update transactions set description = "papapa" WHERE id = 9 ;
+SELECT COUNT(*) AS total_transactions
+FROM transactions;
 
+SELECT AVG(amount) AS moyenne_depenses
+FROM transactions
+WHERE type = 'expense';
 
+SELECT MAX(amount) AS depense_max
+FROM transactions
+WHERE type = 'expense';
+
+SELECT MIN(amount) AS depense_min
+FROM transactions
+WHERE type = 'expense';
+
+SELECT SUM(amount) AS depenses_novembre
+FROM transactions
+WHERE type = 'expense'
+  AND transaction_date BETWEEN '2026-11-01' AND '2026-11-30';
+
+SELECT SUM(amount) AS revenus_novembre
+FROM transactions
+WHERE type = 'income'
+  AND transaction_date BETWEEN '2026-11-01' AND '2026-11-30';
